@@ -1,39 +1,42 @@
-// TC = O(N)
+// TC = O(N) average
 // SC = O(N)
 
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        // create ans string
-        string ans = "";
 
-        // create a map, remember we need to preserve order
+        // Step 1: Create a frequency map to store the
+        // occurrence count of each string.
         unordered_map<string, int> mp;
 
-        // store chars
+        // Step 2: Traverse the array and calculate
+        // the frequency of every string.
         for(string &s : arr){
             mp[s]++;
         }
 
-        // tracks distinct elements
+        // Step 3: Initialize a counter to track
+        // the number of distinct strings encountered.
         int count = 0;
 
-        // iterate on map and store kth distinct element in ans
+        // Step 4: Traverse the original array again
+        // to maintain the original order of strings.
         for(string &s : arr){
+
+            // A string is distinct if its frequency is exactly 1.
             if(mp[s] == 1){
                 count++;
             }
+
+            // If we reach the kth distinct string,
+            // return it immediately.
             if(count == k){
-                ans = s;
-                break;
+                return s;
             }
         }
 
-        if(count < k){
-            return "";
-        }
-
-        // return ans
-        return ans;
+        // Step 5: If fewer than k distinct strings exist,
+        // return an empty string.
+        return "";
     }
 };
