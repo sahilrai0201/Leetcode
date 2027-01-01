@@ -1,6 +1,7 @@
 // The API isBadVersion is defined for you.
 // bool isBadVersion(int version);
 
+// TC = O(logN)
 class Solution {
 public:
     int firstBadVersion(int n) {
@@ -20,6 +21,8 @@ public:
     }
 };
 
+
+// TC = O(N)
 // class Solution {
 // public:
 //     int firstBadVersion(int n) {
